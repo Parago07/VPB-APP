@@ -91,7 +91,9 @@ export function impostorTurn(r, user, a) {
   }
   throw Error("Esta etapa já terminou.");
 }
+import { rpgView } from "./rpg.mjs";
 export function roomView(r, user) {
+  if (r.kind === "Jornada") return rpgView(r, user);
   if (r.kind !== "Impostor")
     return {
       ...r,

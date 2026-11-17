@@ -9,6 +9,7 @@ import {
   chessRanking,
 } from "./supabase/functions/_shared/games.mjs";
 import Impostor from "./Impostor";
+import Journey, { JourneyRanking } from "./Journey";
 const glyph = {
   w: { p: "♙", n: "♘", b: "♗", r: "♖", q: "♕", k: "♔" },
   b: { p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚" },
@@ -93,6 +94,7 @@ export default function Games({ state, run, group }) {
             </Button>
           ))}
         </View>
+        <JourneyRanking rooms={state.rooms} />
         <Text style={s.label}>RANKING DE XADREZ</Text>
         {chessRanking(state.rooms).length ? (
           chessRanking(state.rooms).map(([name, points]) => (
@@ -121,12 +123,16 @@ export default function Games({ state, run, group }) {
                   select(null);
                 }}
               >
-                Abrir sala
+                {x.kind === "Jornada" && x.stage === "Jogando"
+                  ? "Retomar jornada"
+                  : "Abrir sala"}
               </Button>
             </View>
           ))}
       </>
     );
+  if (r.kind === "Jornada")
+    return <Journey r={r} user={u} play={play} back={() => choose(null)} />;
   const joined = r.players.includes(u);
   return (
     <>

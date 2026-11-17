@@ -1,6 +1,7 @@
 import { Chess } from "chess.js";
 import { impostorTurn } from "./impostor.mjs";
-export const games = ["Impostor", "Quiz", "Xadrez"];
+import { createRpg, playRpg } from "./rpg.mjs";
+export const games = ["Jornada", "Impostor", "Quiz", "Xadrez"];
 export const questions = [
   [
     "Qual planeta tem a Grande Mancha Vermelha?",
@@ -27,6 +28,7 @@ export const questions = [
 ];
 export function createRoom(kind, user, id) {
   if (!games.includes(kind)) throw Error("Escolha um jogo.");
+  if (kind === "Jornada") return createRpg(user, id);
 
   return {
     id,
@@ -53,6 +55,7 @@ export function chessBoard(room) {
   return board;
 }
 export function play(room, user, action, now = Date.now()) {
+  if (room.kind === "Jornada") return playRpg(room, user, action, now);
   const r = { ...room },
     { op } = action;
   if (r.kind === "Sudoku") throw Error("Sudoku pausado.");
